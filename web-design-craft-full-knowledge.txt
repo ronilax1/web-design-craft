@@ -1,0 +1,592 @@
+WEB DESIGN CRAFT — FULL KNOWLEDGE PACK (updated Dec 29, 2026)
+Contents: Part 1 the full updated skill; Part 2 empirical research on 20 sites; Part 3 motion lessons from an X thread; Part 4 verification of awesome-design-md against measured sites.
+
+==================================================================
+PART 1: THE SKILL (Web Design Craft, full updated text)
+==================================================================
+---
+name: "Web Design Craft"
+description: "Use when designing, building, redesigning, or reviewing any website, landing page, or web page (including Hebrew and RTL pages) to achieve distinctive, human-crafted design without AI slop. Always ask the user what they want before choosing a design."
+---
+# Web Design Craft
+
+Design from the content outward. The result should look as if a specific studio made it for a specific subject.
+
+## 1. Ask the user, then choose a direction before writing CSS
+
+**Always ask the user what they want before choosing a design direction.** Never pick the look on your own, even when the request seems clear. Ask briefly, one or two questions at a time (a multiple-choice question card where available), and offer concrete options rather than open adjectives:
+- Purpose and audience: what the page is for and who it is for.
+- Feel and archetype: offer the archetypes below as options (editorial, Swiss/museum, utilitarian, quiet dark product, studio/portfolio), plus light or dark.
+- References: sites, brands, or images they like or dislike. If they mention a famous brand, treat it as a reference for quality and structure, not as an identity to copy.
+- Existing brand: logo, colors, fonts that must be kept.
+- Language and direction: Hebrew/RTL, English, or both.
+- Scope: which pages or screens first, and whether they want a visual proposal before code.
+Then propose the chosen direction back in two or three sentences and wait for the user's go-ahead before building. If the user explicitly says "you decide", choose, state the choice in one line, and proceed.
+
+After the user answers:
+1. Collect the real content: the main message, headings, images, data, and the primary action. Identify what the visitor must notice first, second, and third.
+2. Write a short project `DESIGN.md` (template below) with: audience, subject, one archetype below, typefaces, palette, grid, and one distinctive detail drawn from the subject. If an existing brand or design system applies, follow it.
+3. Sketch the page structure in plain HTML or a wireframe. Give the most important content the most space.
+4. Define design tokens for type, color, spacing, borders, and radii as listed in `DESIGN.md`. Then build, and keep `DESIGN.md` updated when decisions change.
+
+### Project DESIGN.md template
+
+Keep it short (one to three pages) and specific to this project. Mark each decision as measured, existing brand guideline, user preference, or new decision.
+
+```markdown
+# DESIGN.md: <project>
+
+## Sources
+- Date, author, the user's answers, references, viewport sizes checked.
+
+## Subject and direction
+- Audience, real content, information priority, distinctive idea, chosen archetype.
+- Language and direction: lang, dir, Hebrew fonts, mixed-direction text.
+
+## Tokens
+| Role | Value | Used for |
+|---|---|---|
+| color.canvas / color.text / color.muted / color.accent / color.border | ... | ... |
+| type.display / type.heading / type.body / type.meta | family, size, weight, line-height, tracking, OpenType features | ... |
+| spacing / radius / border / shadow | ... | ... |
+
+## Layout
+- Grid, container width, reading width, section rhythm, composition.
+
+## Components
+- Only the components this project uses, each with the tokens it uses and its states (default, hover, focus, active, disabled, error).
+
+## Imagery and motion
+- Image treatment and crops; which transitions exist, durations, easing, reduced-motion behavior.
+
+## Responsive behavior
+- What changes at each chosen breakpoint.
+
+## Do, don't, and open questions
+- Project-specific guardrails and an honest list of what is not designed or checked yet.
+
+## Verification
+- Rendered screenshots and computed values checked at desktop and mobile, with date.
+```
+
+### Using published brand design files
+
+Collections of brand `DESIGN.md` files (for example VoltAgent/awesome-design-md) are useful as examples of how to document a design system, not as identities to copy. A check against real measurements (Dec 2026) found Apple's file mostly accurate, Stripe's mixed (claimed pill buttons and card shadows that the live site does not use, wrong hero size), and Linear's substantially off (different fonts, 80px vs measured 44px hero, different buttons and section spacing). Never assume a precise-looking number was measured; recheck against the live rendered page, and do not adopt their advice to substitute Inter by default.
+
+| Archetype | Use for | Typography | Layout and surfaces |
+|---|---|---|---|
+| **Editorial** | Articles, magazines, newsletters, essays | Distinctive serif for headlines or reading text, paired with a restrained sans for metadata | Masthead, lead story, secondary stories of different sizes, ruled sections, captions and bylines |
+| **Swiss / museum** | Exhibitions, institutions, cultural events, architecture | One strong grotesque or a tightly controlled pair; large confident headings | Strict modular grid, asymmetric placement, square images, generous empty space, one strong accent |
+| **Utilitarian / reference** | Documentation, archives, indexes, tools | Highly readable sans or serif; mono only for code and genuine metadata | Compact lists and tables, clear navigation, visible links, minimal decoration |
+| **Quiet dark product** | Software and product pages | One well-tuned sans with a few weights; mono for technical details | Near-black layered surfaces, 1px low-contrast borders, real product screenshots, one accent for actions |
+| **Studio / portfolio** | Studios, artists, case studies | Expressive display type or a deliberately plain interface that lets work speak | Large work samples, varied image proportions, small quiet navigation, color taken from the work |
+
+Do not blend all five. Pick one and commit. If two projects would end up looking identical, find a detail specific to the subject: its typography, imagery, vocabulary, or organizing structure.
+
+## 2. Anti-AI-slop rules
+
+| Do not use by default | Do this instead |
+|---|---|
+| Purple-to-blue gradients, gradient text, glowing blobs | Flat background colors; use real photography, artwork, or a single solid color field |
+| Glassmorphism and frosted panels | Opaque surfaces separated by spacing, rules, or a slight tonal change |
+| Three identical feature cards with icons in circles | A lead feature, an asymmetric layout, a ruled list, or concrete examples with real content |
+| A centered hero with an eyebrow pill, headline, subtitle, and two buttons on every page | An opening suited to the content: a masthead, a lead story, a full-width image, a product view, or a start-aligned statement |
+| The same rounded card around every piece of content | Unboxed text and images grouped by proximity; use a box only when the content is a distinct interactive or self-contained unit |
+| Inter, or any default font, chosen without a reason | A typeface selected for the subject and language, with a clear role for each family |
+| Large, uniform corner radii on everything | Square corners or one small, consistent radius system |
+| Pale gray text and decorative low-contrast labels | Strong ink colors for reading; secondary text that still meets contrast standards |
+| Emoji, generic sparkle icons, abstract 3D illustrations, stock imagery | Real content, purposeful photography, diagrams, or a consistent set of functional icons |
+| Repeated scroll-reveal animations, bouncing elements, hover lifts on every item | Static layouts with small, useful feedback for interaction |
+| Vague marketing copy, invented statistics, fake testimonials, lorem ipsum | Specific, factual copy in the subject's own voice; use clearly marked placeholders only in drafts |
+| An uppercase tracked label above every heading | Labels only when they add information, such as a date, section, or author |
+
+These are defaults, not a ban on every rounded button or centered composition. A deliberate, consistent brand choice is acceptable. Repeating a template pattern without a reason is not.
+
+## 3. Typography
+
+- Use **one or two families**, at most three if the third is a functional monospace. Give each a role. Examples: Newsreader or Source Serif 4 with a grotesque sans; Libre Franklin or Archivo alone in contrasting weights; a system sans for a reference tool. Check that the fonts actually support the page's language.
+- Set body text to **16–20px**, usually 18px for long reading. Keep metadata at 12–14px and never use tiny text for essential information.
+- Set long-form reading width to **55–75ch**, typically `max-width: 65ch`. Check the rendered line length visually; narrow index columns can be shorter.
+- Use body line-height **1.45–1.65**. Use **1.0–1.2** for large Latin headings and **1.2–1.35** for smaller subheadings.
+- Choose a scale for the page:
+  - Reference or dense news: main heading about **1.5–2.2×** body size.
+  - Editorial or product: about **2.5–3.5×**.
+  - Poster-like museum or studio opening: about **3.5–5×**, if the text is short.
+  - Use roughly 4–6 distinct text sizes. Avoid many nearly identical sizes.
+- Create hierarchy with a combination of size, family, weight, and position. Use **two or three weights**, usually 400 and 600–700. Large headings do not have to be bold.
+- Slightly tighten tracking on large Latin display type, around **−0.01 to −0.03em**. Keep body tracking normal. Use wide tracking only for short Latin labels, and only if it suits the direction.
+- Use `font-variant-numeric: tabular-nums` for tables, prices, dates in columns, timers, and statistics. Oldstyle figures are optional for numbers embedded in editorial prose.
+- Use real italics only when the font provides them. Avoid faux styles.
+- Use `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs where supported. Avoid manual line breaks that fail on mobile.
+- Load only the weights needed and specify fallback fonts with similar proportions.
+
+## 4. Grid, layout and composition
+
+- Choose one main container: **1120–1360px** for most pages, up to about 1440–1600px for image-heavy galleries. Keep reading text much narrower than the outer container.
+- Use a **12-column** desktop grid, or a simpler 6-column grid. Vary spans according to importance: 7/5, 8/4, or a full-width lead followed by smaller items. Equal columns are fine for genuinely equivalent items.
+- Align elements to shared edges. Asymmetry should look intentional, not random.
+- Separate content first with **space**, then with **1px rules**, and only then with a background or border.
+- Keep navigation quiet: a clear identity, a few well-named links, and one primary action if needed. Use smaller type than the main content while keeping links readable and easy to tap.
+- Establish one clear focal point per screen. Let real images carry visual weight. Use consistent cropping within a series, preserve aspect ratios, and add captions or credits when relevant.
+- Vary the rhythm down the page: dense information followed by a pause, a wide image followed by a narrow text block. Do not repeat the same section template from top to bottom.
+- Prefer start alignment for text. Center only short, specific elements when the chosen direction calls for it.
+- Use a spacing scale such as **4, 8, 12, 16, 24, 32, 48, 64, 96, 128px**. Keep related elements closer together than unrelated ones.
+- Set section spacing by density: about **32–56px** for news and reference pages, **64–96px** for editorial and cultural pages, and up to **128px** for spacious product or portfolio pages. Reduce on mobile.
+
+## 5. Color and surfaces
+
+- Use approximately **90% neutral background and text, 8% secondary tones, 2% accent**. This is a starting proportion. A poster or type specimen can use a large solid accent field if the rest of the page remains restrained.
+- Define a small palette: background, primary text, secondary text, divider, optional secondary surface, and **one accent**. Add another accent only if it encodes a real distinction.
+- Use strong ink-on-paper contrast. Examples: #1a1a1a on #ffffff, #22211f on #f6f3ec, or #f5f5f2 on #111111.
+- Meet WCAG contrast: at least **4.5:1** for normal text and **3:1** for large text. Aim for **7:1 or higher** for long-form body text. Check text placed over images.
+- Use the accent consistently for links, primary actions, selection, or a meaningful category. Do not rely on color alone to convey meaning.
+- Avoid decorative gradients. Functional gradients are acceptable for making a caption readable over a photograph.
+- Avoid drop shadows on static content. Use a subtle shadow only for elements that actually float, such as menus and dialogs.
+- In dark mode, separate layers with small differences in surface tone and thin borders. Keep primary text slightly off-white.
+
+## 6. Micro-details and responsive behavior
+
+- Default radius: **0–4px** for editorial, museum, and reference designs. Product interfaces may use **6–10px** consistently. Use pills only as a deliberate, repeated control style.
+- Use crisp **1px** borders. A stronger 2–3px rule can mark the start of a major section.
+- Make inline links recognizable by underlining them or by another clear distinction. Use `text-underline-offset: 0.2em` and a thin underline.
+- Give hover, active, visited where useful, selected, disabled, and error states consistent treatments. Do not depend on hover alone.
+- Provide a clearly visible keyboard focus, for example `outline: 2px solid currentColor; outline-offset: 3px`, adjusted for contrast. Never remove focus indicators without a replacement.
+- Keep transitions short, around **120–200ms**, and respect `prefers-reduced-motion`.
+- Use semantic HTML, one logical heading structure, descriptive alt text, and labels for form controls.
+- On mobile, preserve the content order and the main focal point. Reduce large headings with `clamp()`, collapse columns, and keep side padding around **16–24px**. Do not simply shrink desktop text.
+- Make touch targets at least **44 × 44px** where practical. Prevent horizontal overflow. Let wide tables scroll inside their own container.
+- Design empty, loading, and error states with the same typography and tone as the rest of the page.
+
+## 7. Hebrew & RTL Craft
+
+### Start with the document
+
+```html
+<html lang="he" dir="rtl">
+```
+
+Set direction on the root, not separately on each component. For a Hebrew section inside another language, set `lang="he" dir="rtl"` on that section.
+
+### Hebrew typography
+
+- Choose fonts with genuine Hebrew support:
+  - **Editorial:** Frank Ruhl Libre or Noto Serif Hebrew for headings, with Heebo, Assistant, or David Libre for body text. David Libre also works for literary reading.
+  - **Museum / Swiss:** Heebo or Assistant, using strong size and weight contrast.
+  - **Utilitarian / product:** IBM Plex Sans Hebrew, Assistant, or Heebo.
+  - **Friendly / studio:** Rubik, or Noto Serif Hebrew paired with Rubik.
+- Use at most two Hebrew families. Check the visual balance between Hebrew and Latin glyphs; pair Latin text with a compatible family if the Hebrew font's Latin is weak.
+- Hebrew body text: **17–19px**, line-height **1.55–1.75**, slightly looser than comparable Latin text. Increase to about **1.8–2** when niqqud is present, and make sure niqqud is not clipped.
+- Hebrew headings: line-height about **1.15–1.3**; allow more room for niqqud. Do not copy extremely tight Latin display leading.
+- Keep Hebrew letter-spacing **normal**. Do not apply negative display tracking or wide uppercase-style tracking to Hebrew. Hebrew has no uppercase or lowercase, so do not use `text-transform: uppercase` to create hierarchy.
+- Avoid synthetic italics for Hebrew. Use weight, color, or a different Hebrew family for emphasis.
+- Check Hebrew line length visually, aiming for roughly **45–70 characters** per line. The `ch` unit is based on Latin digits and is only an approximation for Hebrew.
+
+### Logical layout
+
+- Use `margin-inline`, `padding-inline`, `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `border-inline-start`, and `text-align: start`.
+- Do not write `left` / `right` for layout that should follow reading direction. Physical properties are appropriate only for things that are physically fixed regardless of language.
+- Use `start` and `end` in grid and flex alignment. Let flexbox and grid follow the document direction.
+- Mirror icons that indicate reading direction: back, forward, next, previous, breadcrumbs, reply, and directional chevrons. In Hebrew, "next" points **left (←)** and "back" points **right (→)**.
+- Do not mirror clocks, check marks, logos, media playback controls, photographs, or other symbols whose meaning is not directional.
+- Keep DOM order logical. Avoid reversing layouts with visual ordering that breaks keyboard or screen-reader order.
+
+### Mixed Hebrew, English, and numbers
+
+- Isolate inline foreign-language fragments with `<bdi>`, or use `<bdi dir="ltr">…</bdi>` for known LTR content.
+- Set standalone URLs, email addresses, phone numbers, code, and technical identifiers to `dir="ltr"`. Use `<pre dir="ltr"><code>…</code></pre>` for code blocks.
+- Use `dir="auto"` for user-generated content whose language is unknown.
+- Keep punctuation outside isolated fragments when it belongs to the Hebrew sentence. Test strings such as `גרסה 2.4 (Beta)`, `+972 50-123-4567`, prices in ₪, percentages, and dates.
+- Use proper Hebrew punctuation: maqaf ־ where appropriate, and gershayim ״ and geresh ׳ in Hebrew abbreviations when the content calls for typographic Hebrew. Remain consistent with the existing content.
+- Write labels, validation messages, dates, and accessibility text in natural Hebrew. Use `Intl.DateTimeFormat('he-IL')` and `Intl.NumberFormat('he-IL')` for localized formatting.
+- Align numeric table columns consistently; numbers themselves remain LTR within an RTL table.
+
+## 8. Pre-delivery self-critique
+
+Render the page and inspect screenshots at desktop (around 1440px) and mobile (around 390px). Fix problems before delivering.
+
+1. **Identity:** Does this look like a real human studio built it for this subject, or like a default AI template? Could the same layout belong to an unrelated product after swapping the logo?
+2. **Hierarchy:** Is it clear what to look at first? Is there one dominant focal point in the opening screen?
+3. **Content:** Is all copy specific and real? Are images relevant and well cropped?
+4. **Typography:** Are font choices intentional, loaded correctly, and readable? Are line lengths and heading wraps good?
+5. **Layout:** Do elements align to the grid? Is spacing consistent? Can any unnecessary cards, borders, or decorations be removed?
+6. **Color:** Is the accent used purposefully? Does all text meet contrast requirements?
+7. **Details:** Are borders, radii, links, focus states, and image crops consistent?
+8. **Responsive and accessible:** Does the page work on mobile, by keyboard, and with reduced motion? Is there any overflow or clipped text?
+9. **RTL:** If Hebrew, does the entire page read naturally from right to left? Are directional icons correct, and are mixed-language strings and numbers displayed properly?
+
+If the answer to the first question is "a default AI template," revise the direction rather than adding more decoration.
+
+==================================================================
+PART 2: EMPIRICAL RESEARCH — 20 SITES (full report)
+==================================================================
+# Research: 20 established, human-crafted websites
+
+Collected 28 December 2026 (Asia/Jerusalem).
+
+## Methodology
+
+- One batched Node.js script drove headless Google Chrome through the Chrome DevTools Protocol. Desktop viewport: 1440 × 1000. Each page was scrolled briefly to load content, then returned to the top for a screenshot. The same page was subsequently resized to 390 × 844 for a limited mobile check.
+- Extracted computed styles from visible elements, plus stylesheet rules through Chrome's CSS domain. Raw measurements and screenshots are in `evidence/`; the collection scripts are `inspect.cjs` and `extract.js`.
+- **Substitution:** nytimes.com returned HTTP 403 and no usable content, so Smashing Magazine replaced it in Journalism & Editorial. The other 19 requested sites returned usable pages. All 20 final sites returned HTTP 200.
+- Type is written as **font size / line height**. Ratios compare the main visual heading with a representative paragraph; when no meaningful H1 exists, the heading actually used is named. Font names are the CSS family names declared by the site, not necessarily the underlying typeface's commercial name.
+- Reading widths are the rendered width of sampled paragraphs. Where given, `ch` is that width divided by the canvas-measured width of the digit "0" in the same font; it is approximate and is not the same as the average number of characters per line.
+- Counts cover visible elements, including some consent banners and utility elements. They are descriptive, not exact measures of visual area. Accent counts below refer to the main recorded colors, not every color in the stylesheet.
+- Contrast is calculated from the nearest solid ancestor background. Values for text over photographs or gradients are omitted because that calculation would be misleading.
+- The sites were not checked for historical authorship; "human-crafted" follows the research brief. These are snapshots of mostly homepages. Some screenshots include cookie dialogs, which were left untouched.
+- Mobile measurements come from resizing an already loaded page and were inconsistent on a few sites, so only plausible mobile typography changes are cited.
+
+## Journalism & Editorial
+
+### 1. The New Yorker — newyorker.com
+- **Typography:** TNY Adobe Caslon Pro for reading text; TNY Irvin Pro for headlines; Graphik and Neutraface New Yorker for navigation and labels. Common summaries are 17/24px (1.41), weight 400. No visible H1; the lead headline is an H3 at 36/40px, weight 400 (**2.12×**). Section headings are 28px Irvin, weight 400. Graphik navigation is 12–14px, weight 500, with −0.1px tracking.
+- **Layout:** 12-column grid with 32px gutters; recorded max-widths 1600px and 1472px. The header uses a symmetric 272 / 896 / 272px arrangement, while the lead story splits text and a tall illustration asymmetrically.
+- **Color and composition:** Black and #333333 text on white (21:1 and 12.63:1), with #f6f4ef and black sections. Minor red #db3334 and blue #0879bf text accents. The centered masthead sits above a lead story whose large, square-edged illustration carries most of the color.
+- **Spacing and details:** Sampled summaries are 304px (≈35.8ch) and 500px (≈47.6ch) wide. Recorded text-container padding includes 64px 48px 24px. 36 elements have hairline borders, mostly 1px #e5e5e5. Most common nonzero radius is 4px (60 elements); 16 elements use 48px. No box shadows. Hover adds an underline.
+
+### 2. The Guardian — theguardian.com/international
+- **Typography:** GH Guardian Headline and GuardianTextSans; Guardian Egyptian Web was also loaded. Frequent styles: GuardianTextSans 14/18.2px weight 400, and headline text 17/19.55px and 20/23px weight 500. No visible H1; the lead headline is 34/39.1px weight 500 (**2.43×** the 14px text). Section H2s are 28/32.2px weight 700. Kerning is enabled.
+- **Layout:** Named grid regions: a 1300px grid divides into left, center and right areas of 60px tracks with 20px column gaps. Another row splits 458 / 788px. Containers are capped at 1440px or 1300px.
+- **Color and composition:** #121212 on white (18.73:1), gray surfaces #f6f6f6 and #ededed, and a deep blue #052962 masthead. Additional text colors include red #c70000, brown #866d50 and pink #bb3b80. The masthead and lead headline dominate; navigation is small white 14px text.
+- **Spacing and details:** Dense newspaper pacing. 95 elements have hairline borders, commonly 1px #dcdcdc or #bababa; only one large element has borders on all four sides. No box shadows. Rounded elements are mostly circles (avatars) and pills. Images sampled are square-cornered. Hover and focus add underlines; one focus rule uses a 5px #0077B6 border. Captions use dark functional gradients over images. Section H2 drops from 28px to 24px on mobile.
+
+### 3. Aeon — aeon.co
+- **Typography:** Families declared as `sansFont`, `Aeon Serif Symbol` / `serifFont`, and `monoFont`. Summaries: sans 16/24px (1.5), weight 400. H1: serif 72/72px, weight 600 (**4.5×**). Metadata and section labels use mono, e.g. 13.5/18.9px; the uppercase "POPULAR THIS MONTH" label is 18px mono with 2px tracking.
+- **Layout:** 1440px maximum container. Hero grid is 360 / 720 / 360px; lower grids use three 432px columns or four 315px columns, with 52px row gaps and 36px column gaps.
+- **Color and composition:** Black on white (21:1). The white hero headline sits over a wide image. Below, flat saturated category blocks in red #9c110d, teal #035a6d and #0c796e, plum #930b51 and ochre #c16e15 distinguish subjects.
+- **Spacing and details:** Sampled summary is 432px wide (≈40.3ch). Navigation is 14px, partly black at 65% opacity. Images are square-cornered; the hero image spans 1440 × 576px. Only 15 elements have rounded corners, mostly pills. One shadowed element; no gradient backgrounds. Article links change to 0.8 opacity on hover.
+
+### 4. Smashing Magazine — smashingmagazine.com (replaces nytimes.com)
+- **Typography:** Elena for body, Mija for headings, Fira Code for a small amount of code. Main paragraphs 20.41/33.49px (1.64), weight 400. The H1 is the logo; the lead article H2 is 44.72/53.66px, weight 700 (**2.19×**). 248 elements use oldstyle numerals (`onum`); 22 use small caps. CSS also defines tabular figures.
+- **Layout:** Asymmetric main layout with 61px, 917px, 0px and 350px tracks: a wide article stream beside a sidebar. A secondary grid has three roughly equal columns within 1224px. Max-widths include 1440px and 800px.
+- **Color and composition:** #333333 on white (12.63:1). Strong red #d33a2c header and bylines; blue #006fc6 and #1b71bb; pale tinted side panels. The red header is unusually prominent compared with the other editorial sites.
+- **Spacing and details:** One sampled paragraph is unusually wide at 884px (≈82.6ch); this is a counterexample to a strict reading measure. Conference panel padding is about 71px vertically. Consistent signature radius of about 11px. Thick 5px red borders recur. Ten elements have shadows. Links commonly use 1px underlines offset by 1px. Lead H2 becomes 31.07px on mobile.
+
+## Cultural Institutions & Museums
+
+### 5. Museum of Modern Art — moma.org
+- **Typography:** MoMA Sans throughout, with a separate MoMA Sans Bold family. Paragraph 18/24px (1.33), weight 400. H1 60/60px, weight 900, tracking −1.2px (**3.33×**). H2 40/40px, weight 900, −0.8px. The same −0.02em tracking recurs across heavy headings.
+- **Layout:** 1280px maximum container; inner grids of 1184px switch between two 520px or 568px columns and three 362px columns. Column gaps are 48px.
+- **Color and composition:** Black on white. Accent fields of lime #8fc421, turquoise #6bdcc5 and blue #00b7f2. A wide gallery photograph leads into a heavy black welcome heading, with opening hours and a small black visit button beside it.
+- **Spacing and details:** Sampled paragraph 774px wide (≈60.3ch). Footer sections have a 128px top margin. **Zero** rounded elements and **zero** box shadows. Borders are black or white, 1px or 3px. CSS defines tabular numbers. H1 becomes 32px on mobile.
+
+### 6. Tate — tate.org.uk
+- **Typography:** Tate regular; Arial also appears, including in the consent interface. Paragraphs 17/27px (1.59) and 16/25.6px (1.6), weight 400. Banner H2 46/55px, weight 400, uppercase, tracking 5.06px (**2.71×** the 17px paragraph). The H1 "TATE MEMBERS" is 58/74px with 6.38px tracking. Tate is the exception to tight display tracking: its widely spaced capitals are its signature.
+- **Layout:** Containers of 1136px and 1408px; text capped at 720px or 512px. Header is 523 / 90 / 523px around a centered logo. Card lists use four 288px columns.
+- **Color and composition:** #1a1a1a on white (17.4:1). Secondary text #767676 (4.54:1). Accent backgrounds turquoise #85dee7 and indigo #394aab; blue links #0072ce. The opening pairs an artwork collage with widely tracked exhibition text.
+- **Spacing and details:** Sampled paragraphs are 268px and 364px wide. Article strips use 32px vertical padding. No box shadows; only 12 rounded elements. Navigation is 16px, mostly #313131, without underlines. Article links turn #00569b on hover and keyboard focus. H1 becomes 32px on mobile.
+
+### 7. Vitra — vitra.com/en-un/home
+- **Typography:** vitraFuturaV2 and vitraFutura. Paragraphs 20/28px (1.4), weight 400. H1 50/50px, weight 400 (**2.5×**); H2 40/44px, weight 400. Hierarchy comes mainly from size, not boldness.
+- **Layout:** Mostly flex layouts; containers capped at 1920px and 1380px, with narrower 620px and 725px limits. A full-width 1440 × 700px hero is followed by pairs of 638 × 359px images.
+- **Color and composition:** #101010, #333333 and white text; surfaces #f7f7f7, white, #e6e6e6 and #101010. One main accent field, brick red #9e3a2b, with white text at 6.79:1.
+- **Spacing and details:** Generous teaser padding of 80px 72px and newsletter padding of 96px 72px. Sampled paragraphs are 530px (≈50.2ch) and 388px wide. Navigation is 17px #333333. Only five rounded elements, all circular. Three small shadows (0 2px 4px, black 15%). 23 elements have hairlines. Time displays use tabular figures. Hover and focus change some controls to #d43e42. H1 becomes 30px on mobile.
+
+### 8. Rijksmuseum — rijksmuseum.nl/en
+- **Typography:** RijksText only. Paragraph 17.4/23.93px (1.375), weight 400. H1 21.81/27.54px, weight 700, uppercase (**1.25×**). The visual scale comes from the giant wordmark and artwork rather than from heading sizes.
+- **Layout:** Full-viewport 1440 × 1000px panels, followed by narrower 720px and 680px grids. Header padding 20px vertically and 39.6px horizontally.
+- **Color and composition:** White text over dark artwork; dark gray #40474f and black surfaces. A small orange-red #cc4c28 accent marks the ticket action. The opening is dominated by a painting with the museum name stretched across it.
+- **Spacing and details:** Sampled paragraph 567px wide (≈57.2ch). No box shadows and no element borders recorded. Radii are only 1px or 2px. Recorded gradients are largely functional: dark overlays for legibility and solid-color lines used as link underlines. Focus outline is 1px white. H1 becomes 19.18px on mobile.
+
+## Classic Tech & Information Craft
+
+### 9. Stripe — stripe.com
+- **Typography:** sohne-var throughout; Source Code Pro is also loaded. Uses the `ss01` stylistic set. Paragraphs 16/22.4px (1.4) and 22/24.2px, weight 300. H1 48/55.2px, weight 300, tracking −0.96px (**3×** the 16px paragraph). Some H2s are larger than H1, e.g. 56/57.68px. CSS defines tabular figures.
+- **Layout:** 1266px container, 12-column grids with 16px column gaps. Asymmetric rows include 296 / 296 / 592px.
+- **Color and composition:** Dark navy #061b31 on white (17.37:1), secondary #50617a (6.3:1), dark section #0d1738, pale #f8fafd. Brand purple #533afd is concentrated in actions and links. Stripe is a deliberate exception: its opening has a large, distinctive multicolor ribbon graphic.
+- **Spacing and details:** Section padding 96px vertically. Sampled paragraphs 336px and 817px wide. Most common radii 4px (50) and 6px (22). 47 elements have hairline borders; no computed box shadows. H1 becomes 34px on mobile.
+
+### 10. Linear — linear.app
+- **Typography:** Inter Variable with `cv01` and `ss03`, plus Berkeley Mono. Body 16/24px; lead paragraph 18/28px (1.56). H1 44/44px, weight 590, tracking −0.44px (**2.75×** body; 2.44× the lead). Another common heading style is 32px with −0.704px tracking. Seven recorded elements use tabular figures; CSS also defines slashed zeros.
+- **Layout:** 1344px grids, including equal halves, four columns, and an asymmetric 894 / 447px split. Some adjacent panels are separated by 1px gaps.
+- **Color and composition:** #f7f8f8 on #08090a (18.73:1); secondary #8a8f98 on #08090a (6.13:1); raised surfaces #0f1011 and #101112. The interface itself is nearly monochrome; color comes from the product screenshot.
+- **Spacing and details:** Sections use 128px vertical padding. Lead paragraph capped at 480px (≈42.5ch). Navigation is 13px #8a8f98. Borders are 1px white at 8% opacity or #23252a. 29 elements have shadows, many acting as 1px rings. Pills are common for buttons (51 elements); panels use 4–8px and some 20px radii. H1 becomes 24px on mobile. Linear shows that Inter can work when the rest of the system is highly controlled.
+
+### 11. Apple — apple.com
+- **Typography:** SF Pro Text and SF Pro Display, separating text and display optical sizes. Body 17/25px (1.47), tracking −0.374px. No visible H1; the "iPhone" H2 is 56/60px, weight 600, tracking −0.28px (**3.29×**). Product descriptions are 21/25px.
+- **Layout:** Full-width tiles alternating with two 702px columns separated by 12px. Inner content widths include 930px and 417px.
+- **Color and composition:** #1d1d1f on white (16.83:1) or #f5f5f7 (15.46:1), alternating with black tiles. Blue #0066cc / #2997ff identifies actions. Product photography supplies the remaining color.
+- **Spacing and details:** Tile padding around 53–56px top and 60–63px bottom. One description is capped at 330px. Navigation is very small, 12px. Apple centers its product tiles and uses pill buttons (34 elements at 980px): a consistent brand system, not a rule that centering is always wrong. No box shadows. The global navigation uses a translucent blur. Focus is a 2px blue outline with 1px offset. The iPhone heading becomes 32px on mobile.
+
+### 12. Wikipedia — en.wikipedia.org/wiki/Typography
+- **Typography:** Generic `sans-serif` for body; Linux Libertine, Georgia and other serif fallbacks for headings. Paragraph 16/26px (1.625), weight 400. H1 28.8/39.6px, weight 400 (**1.8×**). Article H2 24/33px, weight 400.
+- **Layout:** Outer grid 196 / 1132px; inner grid 912 / 196px, both with 24px gaps. A wide central article sits between two narrow utility columns.
+- **Color and composition:** #202122 on white (16.13:1); outer background #f8f9fa. Blue #3366cc is reserved for links; red #bf3c2c appears rarely.
+- **Spacing and details:** The sampled article paragraph is 912px wide (≈102.5ch), wider than the recommended reading measure. This is a dense reference layout. 776 elements have a 2px radius. 53 elements have hairlines, commonly 1px #c8ccd1. No gradient backgrounds. Images are small and accompanied by captions. Links underline on hover and focus.
+
+### 13. iA — ia.net
+- **Typography:** Custom iASansDay and iASansNight, with discretionary ligatures enabled. Body 22/36.3px (1.65); common paragraphs 16.5/23.1px (1.4). No visible H1; the largest first-screen heading is 27.2/29.92px, weight 700 (**1.65×** the 16.5px paragraph). Other headings are 22.57px with −0.339px tracking. Uses tabular figures in places and oldstyle figures for articles and footnotes.
+- **Layout:** 12-column grid capped at 1543.5px; content containers of 1024px, 775px and 720px. Mixes three equal 331px columns with uneven pairs such as 441 / 481px and 252 / 220px.
+- **Color and composition:** #1a1a1a on #f9f9f9 (16.53:1). Product panels use distinct flat colors: gray #eeeeee, dark #141414, pale green #dde9e2, blue, red and others.
+- **Spacing and details:** Sampled product descriptions are capped near 381px (≈36ch). Navigation is plain 16px text. Radii vary: 41 pills, 29 elements at 12px, 19 at 6px. 12 elements have shadows, generally small. No gradients.
+
+## Design Studios & Type Foundries
+
+### 14. Pentagram — pentagram.com
+- **Typography:** A single family, Plain. Dominant text 16/20px (1.25), weight 400; body default 19/25px. The H1 is the 19px wordmark. The largest first-screen heading is an H3 at 52/54.6px, weight 400, tracking −1.04px (**3.25×** the 16px text). 377 elements enable case-sensitive punctuation forms (`case`).
+- **Layout:** Container maximum 1728px. The opening combines a large project image with a mosaic of other work, followed by a dark editorial band.
+- **Color and composition:** Interface is monochrome: #1a1a1a on white (17.4:1), white on #222222, and grays. All strong color comes from the projects. Some secondary gray is weaker (#767676 at 4.54:1, and #8c8c8c).
+- **Spacing and details:** Dark blocks have 96px top margins and 48px vertical padding. Navigation is 16px black text. Most common nonzero radius 4px (68). No box shadows or gradients. Sampled images are square-cornered and use `object-fit: cover`.
+
+### 15. Klim Type Foundry — klim.co.nz
+- **Typography:** SOEHNE, plus SOEHNE_IKON. Text is consistently 16px, with line heights of 19, 21.33 or 24px. No visible H1 or H2 recorded; a 36/35.28px weight 600 style exists (**2.25×**). Much of the typographic drama is in the specimen imagery itself. Uses tabular figures and ordinal features selectively.
+- **Layout:** 1400px-wide layouts, including 12-column grids with 10px gaps.
+- **Color and composition:** White on black (21:1). Large flat specimen fields in yellow #ffcc01, blue #24a7f2, dark teal #3c585f, orange #d33c03 and blue #0000ff. Color changes by specimen rather than decorating small controls.
+- **Spacing and details:** The opening image fills nearly the entire viewport; navigation is a thin black bar with 16px text and a menu button. Sampled paragraph 452px wide. Radii are mostly 2px (34 elements). No box shadows or gradients. Hover and focus change the border color of small controls.
+
+### 16. Are.na — are.na
+- **Typography:** `areal` throughout. Paragraph and H1 are both 19.2/27.84px (1.45), weight 400 (**1.0×**). H2 uses the same size at weight 700. Secondary text is 12.5/16.88px and 14.4/20.88px. Twelve elements use tabular figures.
+- **Layout:** Outer grid 1091 / 250px, maximum 1510px; inner 12-column grids. One row is 390px followed by four 195px columns.
+- **Color and composition:** #333333 on white (12.63:1), with #f7f7f7 surfaces. The only prominent accent is dark navy #00075f, used for the sign-up button.
+- **Spacing and details:** Main paragraph 648px wide (≈57.6ch). Section padding includes 65px. The page opens like a dictionary entry, with a large amount of empty space before the product image. Radii are mostly 3px (71). Four very faint shadows. Borders are 1px #ededed or #dedede. Hover and focus share background and border changes.
+
+## Hebrew / RTL Craft
+
+### 17. Haaretz — haaretz.co.il
+- **Typography:** Declares Open Sans, with Helvetica Neue, Helvetica, Arial and Tahoma fallbacks. Only Open Sans 300 appeared in the loaded-font list, so the actual rendered Hebrew glyphs may include fallback fonts; the computed CSS family is what is reported here. Common paragraphs 16/24px (1.5), weight 400. H1 31/40px (1.29), weight 700 (**1.94×**). H2 27/36px, weight 700. Letter spacing is normal.
+- **Layout:** Named grid with a 1224px main area, 28px gutters and 80px outer margins. An asymmetric row splits 834 / 417px. Section row gaps are 56px.
+- **Color and composition:** #2d2d2d on white (13.77:1), page background #f3f3f3. Accents: blue #226ee9, magenta #bd1387 and yellow #f7b439. The lead headline sits to the right of its photograph.
+- **Spacing and details:** Sampled paragraphs 357px and 397px wide. Sections commonly use 28px padding. 48 elements have hairlines, mostly 1px #e7e7e7. Many elements use a 12px radius. Only one element has a box shadow. Of 387 recorded gradient backgrounds, 381 are gray shimmer-style gradients; this count should not be read as decorative color.
+- **RTL:** `<html lang="he" dir="rtl">`. 263 text elements align to `start`. CSS contains 843 logical spacing declarations versus 167 physical left/right margin or padding declarations. Times such as 17:46 are wrapped in `<span dir="ltr">`; an input is also LTR. Some mixed-content blocks use `unicode-bidi: isolate`. H1 becomes 21/28px on mobile.
+
+### 18. Kan — kan.org.il
+- **Typography:** SimplerProH-Regular and SimplerProH-Bold, declared as separate families. Common headlines 18/21.6px and 16/19.2px (1.2). A sampled paragraph is 14/16.8px; another recorded style is 16/28.8px (1.8). H1 28/33.6px, weight 500 (**2×** the 14px paragraph). Letter spacing is normal.
+- **Layout:** 1360px-wide grid split 222 / 1033px with a computed 105px column gap; another area uses three 274px columns. Containers capped at 1580px and 1664px.
+- **Color and composition:** #030026 on white (20.35:1), #2c2b2e body text, light gray #f4f5f6. Accents include red-orange #ed3c10 and blue #3972de. The screenshot shows a dense mix of image-led stories and a text news list.
+- **Spacing and details:** Compact sections, often 16px top padding and 32px bottom margin. Kan is the most rounded site in the sample: 272 elements at 12px. Only one element has a subtle shadow. Several news cards use 12px backdrop blur.
+- **RTL:** `<html lang="he" dir="rtl">`, with 17 additional RTL divs. 261 text elements align to `start`. CSS has 21 logical spacing declarations and 6 logical text alignments. Mixed Hebrew, Latin and numbers mostly rely on the browser's bidirectional algorithm; several mixed elements use `unicode-bidi: isolate`.
+
+### 19. Tel Aviv Museum of Art — tamuseum.org.il/he/
+- **Typography:** Greta, declared with fallbacks `GretaLangs, serif`. Body 18/24px (1.33); other text styles 18/27px (1.5) and 16/21px. No visible H1; the largest first-screen text is 56/56px, weight 500 (**3.11×** body). Exhibition text also appears at 36/38px and 36/40px, weight 500.
+- **Layout:** Container maximum 1200px; content grids 1124px wide. Fractional widths are based on sevenths and thirds, producing both equal three-column rows and uneven rows such as 383 / 383 / 301px.
+- **Color and composition:** #22242a on white (15.51:1), with inverted dark sections. A single red accent, #ff2c2c (and a lighter #ff5959), highlights parts of headlines. Red on white is only 3.72:1, so it is suitable only for large text.
+- **Spacing and details:** Large square-cropped artwork and exhibition images sit beside bold headlines. Section headings have 1px #22242a bottom rules. 27 elements have hairlines. Only one rounded element (a circular close button); no shadows or gradients. Hover and keyboard focus turn text links red.
+- **RTL:** `<html lang="he" dir="rtl">`. Mostly `text-align: start`. Uses a few logical properties (10) alongside many physical ones (502), plus explicit RTL overrides for lists. Event dates combine numeric dates and Hebrew weekdays with `unicode-bidi: isolate`. The skip link uses a left-pointing arrow.
+
+### 20. אאא (AlefAlefAlef) — alefalefalef.co.il
+- **Typography:** ploni, frank-re, ploni-tzar, and synopsis; Ivritacons for icons. The H1 is a tiny 10px logo-related element and is not the visual heading. Display text includes frank-re 34.56/38.02px weight 500, ploni 34.56/34.56px weight 700, and an H2 at 110.59/99.53px weight 700 (**2.38×** and **7.63×** relative to the 14.5px navigation). Other ploni text is 22.03/46.27px (2.1). CSS defines oldstyle and tabular figure utilities.
+- **Layout:** Maximum container 1500px. Uneven flex rows, e.g. 105 / 603 / 454 / 140px and 105 / 602 / 344 / 248px, alternate with four equal 303px font categories.
+- **Color and composition:** Warm near-black #2d2828 on white (14.53:1), off-white #f5f5f3 and cream #f7ebc5. Specimen blocks use red #ee4433, coral #ff7f62, blue #1a41de and peach. Typography itself is the main imagery.
+- **Spacing and details:** A small 12px paragraph is 295px wide; a larger specimen paragraph is 473px. Navigation is mostly 14.5px. Radii are mainly 2px. Two inset shadows; no large enclosed boxes. Hairlines are translucent black.
+- **RTL:** `<html lang="he-IL" dir="rtl">`. Alignments: 107 start, 50 center, 11 left, 8 right. No logical spacing declarations were found; the site uses 240 physical left/right margin or padding declarations. Mixed numbers generally use normal bidirectional text; one promotional heading contains an explicit Unicode RTL embedding control (U+202B). This older approach works for a fixed Hebrew layout but is less portable.
+
+## Cross-site synthesis
+
+### What the measurements show
+
+1. **Typography is specific to the institution.** Nineteen of the 20 sites do not use Inter as their primary font. Most use custom or carefully chosen families. A single family can still be distinctive: MoMA contrasts weights 400 and 900, Vitra keeps weight 400 and changes size, and Are.na changes only weight at the same size.
+2. **There is no universal type scale.** Visual heading-to-text ratios range from 1.0 (Are.na) and 1.25 (Rijksmuseum) through about 1.8–2.5 for newspapers, to 3.3 (MoMA) and 4.5 (Aeon). Display headings are usually tighter than body text.
+3. **Flat surfaces dominate.** 10 of 20 sites have no computed box shadows on visible elements. 18 of 20 use at least some hairline borders. Editorial and museum images are predominantly square-cornered. Rounded shapes are concentrated on buttons, avatars and product controls.
+4. **Color is assigned a job.** Main text is typically near-black on white or near-white on near-black, often above 12:1. Accent colors identify links, actions, sections or specimens. Artwork and photography provide much of the color. Klim and Aeon show that bold color can still be disciplined when applied as flat, purposeful fields.
+5. **Density follows content.** News sites pack many stories into compact rows; museums and product sites use large images and generous pauses. Observed spacing ranges from 16–28px section padding on Kan and Haaretz to 96px on Stripe and 128px on Linear.
+6. **Grids are shared structures with varied content.** Many sites use 12 columns, then combine them into unequal spans. Repeating equal columns is not inherently bad, but the stronger pages vary emphasis between lead and secondary content.
+7. **Hebrew sites start from RTL.** All four set `lang` and `dir="rtl"` on the root and mostly use `text-align: start`. None of the recorded Hebrew text styles changed letter spacing. Hebrew headline leading is often tight; running text varies. Haaretz is the clearest example of logical CSS and explicit LTR isolation.
+
+### Exceptions not to copy blindly
+
+The sample is not uniformly minimal or perfectly accessible. Stripe uses a large gradient artwork; Apple uses centered tiles and pill buttons; Kan uses rounded cards and blurred overlays; Linear uses Inter. Smashing and Wikipedia have some very wide paragraphs. Several sites have low-contrast secondary text. The lesson is consistency and intent, not copying every detail.
+
+### Translating this into anti-generic design
+
+| Generic AI pattern | Observed craft alternative |
+|---|---|
+| Purple-to-blue gradient backgrounds and gradient text | Flat ink and paper colors; color from real imagery or solid brand fields (MoMA, Pentagram, Klim). |
+| Glass panels on every surface | Hairlines, tonal changes and whitespace; blur, when present, is usually limited to a navigation bar or overlay. |
+| Three identical icon-in-circle feature cards | A lead item plus secondary items, lists divided by rules, or a gallery of actual work. |
+| Large radii on everything | Mostly square images and 0–4px corners in editorial, museum and studio sites; consistent pills only where they are part of the brand. |
+| Light gray body text | Near-black primary text; reserve lighter gray for secondary information that still meets contrast requirements. |
+| Inter for every project | Choose type according to subject and language; if using a common sans, control features, weights and scale as Linear does. |
+| Every page opens with a centered headline, subtitle and two buttons | Choose an opening that fits the content: masthead, lead story, artwork, product, or a plain statement. Centering remains valid when it is a deliberate system, as on Apple. |
+
+
+==================================================================
+# Part 3: Motion & UI libraries — lessons from @halfxai's X thread (Dec 29, 2026)
+Source: https://x.com/halfxai/status/2137719526162858209
+
+## Core lesson
+Never give an AI model vague "wish" instructions such as "make it more premium", "the style is wrong", "the colors look cheap". Give concrete references instead: specific reference sites, component libraries, easing values and interaction descriptions. Concrete references beat adjectives.
+
+## The 8 open-source libraries from the thread, with our verdict
+Use (they improve the interaction itself, not decoration):
+- Motion — https://github.com/motiondivision/motion — spring and layout transitions; neighbouring elements move smoothly when a panel resizes.
+- NumberFlow — https://github.com/barvian/number-flow — digit-by-digit number transitions with stable alignment (good with tabular-nums).
+- dnd kit — https://github.com/clauderic/dnd-kit — drag-and-drop sorting; only when the product genuinely needs dragging.
+- Bézier Easing — https://github.com/gre/bezier-easing — precise control of acceleration/deceleration curves.
+
+Use with care (small details only, e.g. switches, copy button, progress):
+- Animate UI — https://github.com/imskyleen/animate-ui
+- Magic UI — https://github.com/magicuidesign/magicui
+
+Usually avoid (these are recognisable AI-template signatures and contradict the research findings):
+- Liquid Glass React — https://github.com/rdev/liquid-glass-react — glassmorphism.
+- React Bits — https://github.com/DavidHDev/react-bits — letter-by-letter headline reveals and animated backgrounds.
+
+## Risk raised in the replies
+Heavy reliance on ready-made components makes pages look alike. Pick libraries by the page's rhythm; too much motion steals attention from content.
+
+## Motion rules
+- Transitions around 120–200ms; purposeful, short feedback.
+- Always respect prefers-reduced-motion.
+- No scroll-reveal on every element, no bouncing, no hover-lift on every item.
+- Motion should explain a change of state (layout shift, value change, drag), not decorate.
+
+==================================================================
+PART 4: AWESOME-DESIGN-MD CHECK (github.com/VoltAgent/awesome-design-md vs measured data)
+==================================================================
+# awesome-design-md checked against measured websites
+
+Checked 29 December 2026 (Asia/Jerusalem).
+
+## Verdict
+
+The format is useful; the contents are not reliable enough to use without checking. Accuracy differs sharply by brand. **Apple** is mostly exact for typography and core colors, less so for spacing. **Stripe** has very accurate typography tokens and brand purple, but assigns some values to the wrong roles and misdescribes buttons. **Linear** captures the dark palette and several neutral colors, but its fonts, heading scale, and primary buttons differ substantially from the current homepage. Adopt the structure, not the brand identities.
+
+## Repository
+
+- [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md), commit `990a5dcc995de6690a4af28ad65c2cad0b2eb475` (21 December 2026, 17:13 Asia/Jerusalem). MIT license.
+- **148,344 stars** on 29 December 2026, read from the GitHub repository page (the API returned 403).
+- 134 `DESIGN.md` files. The only overlaps with our 20 sites are **Stripe, Linear, and Apple**. The repository is mostly technology and consumer brands.
+- The README says the files are "extracted from real websites" and that tokens "represent publicly visible CSS values." It does not describe the extraction method or tooling. Each brand file lists source pages but gives no capture date. The files follow the Stitch DESIGN.md format with extensions. The repository promotes getdesign.md, including a Pro offering, and asks users to report wrong values.
+- Each brand README says details have moved to getdesign.md; the three `DESIGN.md` files are still present in the repository.
+
+## Method and limits
+
+Compared with our existing homepage measurements from 28 December 2026, collected at 1440 × 1000 with a limited check at 390 × 844 (`../research-20-sites.md`, `../evidence/*.json`, and the matching screenshots). The saved evidence was enough for the main fields, so the inspection was not rerun.
+
+The repository files describe several pages per brand, while our data covers the homepages. A value missing from our data may exist on another page, in a hover state, or outside the top values our extractor saved. Missing values are therefore marked **not verifiable**, not false. We cannot tell whether a mismatch comes from an outdated capture or an incorrect extraction, because the files are undated.
+
+Notation: `size/line-height`. **Match** = the same value in the same or a compatible role; **close** = similar values or the right direction with small differences; **mismatch** = contradicts an observed value or its role; **not verifiable** = our evidence does not settle it.
+
+## Stripe
+
+| Field | awesome-design-md | Our measurement | Result |
+|---|---|---|---|
+| Fonts | `sohne-var, 'SF Pro Display', system-ui, …`; `ss01`; tabular figures | `sohne-var, "SF Pro Display", sans-serif`; `ss01`; CSS defines tabular figures | **Match** |
+| Large headings | 48px, 300, line-height 1.15, −0.96px; 56px, 300, 1.03, −1.4px; 32px, 300, 1.1, −0.64px | H1 48/55.2px, 300, −0.96px; H2 56/57.68px, 300, −1.4px; H2 32/35.2px, 300, −0.64px | **Match** |
+| Heading roles | 56px = hero headline; 48px = section opener | Hero H1 is 48px; 56px appears on a lower H2 | **Mismatch** |
+| Body and other text | 16px, 300, 1.4; 22px, 300, 1.1, −0.22px (pricing tier name); default body is 15px | Most text 16/22.4px, 300; second most common 22/24.2px, 300, −0.22px; body element itself 16px/normal, 400 | **Match** for 16px and 22px values (22px role not verified); **mismatch** for recommending 15px as default |
+| Accent and white background | #533afd on actions; #ffffff canvas | #533afd links and actions; #ffffff | **Match** |
+| Main text | #0d253d, "universal body text color" | Main dark text #061b31 | **Close** in hue, different value |
+| Secondary text | #64748d helper text; #273951 secondary | #64748d and #50617a are the two most frequent text colors | **Match** for #64748d; #273951 **not verifiable** |
+| Alternate surfaces | Soft #f6f9fc; dark dashboard #1c1e54 | Pale #f8fafd; dark section #0d1738 | Soft: **close**. Dark: **mismatch** for the observed dark section |
+| Borders | 1px #e3e8ee | 1px, mostly #d6d9fc, #b9b9f9, #e5edf5 | Thickness **match**; colors **not verifiable** |
+| Buttons and radii | "Pill-shaped buttons … All buttons"; 9999px; small radii 4, 6, 8px | All 79 recorded nonzero radii are 4px (50), 6px (22), 8px (4), 2px (2), and one asymmetric 6px. Sampled buttons use 4px. Screenshot shows rectangular CTAs with small corners | Small scale: **match** for 4/6/8px. Buttons: **mismatch** |
+| 12px, 16px, cream and other secondary colors | Listed as card radii, #f5e9d4 cream band, etc. | Not present in saved homepage data | **Not verifiable** |
+| Shadows | Card lift `rgba(0,55,112,0.08) 0 1px 3px`; floating-panel shadows | No computed box shadows on visible elements (0) | **Mismatch** for the observed homepage; other pages/states unknown |
+| Spacing | Section padding 64–96px, tending to 96px; base unit 8px | Section padding 96px and 80px; horizontal 16px; grid column gaps usually 16px | **Match** |
+| Container and grid | ~1200px marketing container | 1266px max-width container, 1232px inner 12-column grid | **Close** (approximate figure, 66px below the outer container) |
+| Mobile heading | Mobile (<768px): display drops 56 → 36px | 390px: H1 34/35.02px | **Close** |
+| Hero graphic | Gradient backdrop; the description calls it a pastel gradient mesh | Large multicolor orange, pink, and blue ribbon graphic | **Close** in principle |
+
+## Linear
+
+| Field | awesome-design-md | Our measurement | Result |
+|---|---|---|---|
+| Fonts | Custom "Linear Display", "Linear Text", "Linear Mono"; Inter suggested only as a substitute | "Inter Variable" and "Berkeley Mono"; `cv01`, `ss03` | **Mismatch** |
+| Heading scale | Largest hero 80px, 600, 1.05, −3px; section openers 56px, 600, 1.10 | H1 44/44px, 590, −0.44px; H2 32/40px, 590, −0.16px | **Mismatch** |
+| Weights | Mostly 400, 500, 600 | 400, 510, 590 predominate | **Close** in hierarchy, different variable-font values |
+| Body | 16px, 400, 1.50, −0.05px | Body 16/24px, 400, letter-spacing normal | Size and line-height **match**; tracking **close** |
+| Lead text | 18px, 400, 1.50 (27px) | Most frequent style 18/28px, 400 | **Close** |
+| Other frequent text | No 15px token | 15/24px is very frequent | **Mismatch** (omission) |
+| Background | #010102 | Visible content sits on #08090a (the root body element records white) | **Close** visually; exact value differs |
+| Text and surfaces | Ink #f7f8f8; muted #d0d6e0; subtle #8a8f98; tertiary #62666d; surface-1 #0f1011; hairline #23252a | Same colors recorded | **Match** |
+| Accent | #5e6ad2 lavender, primary CTA; hover #828fff | #828fff appears in text colors; #5e6ad2 not recorded. Screenshot shows a light gray/white "Get started" pill and white "Sign up" pill | Accent **not verifiable**; primary CTA color **not verifiable** by computed style |
+| Radii | 4, 6, 8, 12, 16, 24px, pills; all buttons 8px; "Don't pill-round CTAs" | 9999px (51), 6px (23), 8px (19), 20px (9), 4px (8), and others | Radius scale mostly **match**. Button rule **mismatch**: homepage CTAs are pills |
+| Shadows | Depth from surfaces and hairlines; subtle white edge highlight; resists drop shadows | 29 elements with box shadows, mostly 1px rings and inset white highlights; some subtle layered shadows | **Close** |
+| Section spacing | 96px | 128px on five recorded sections | **Mismatch** |
+| Other spacing | 4px base; 1px hairlines | Several recorded gaps fit (32, 40, 64px); joined panels use 1px gaps | **Close** |
+| Container | Around 1280px; card grids 3-up | Repeated 1344px grids; also 1320px; one heading max-width 1250px. Grids include 2, 3, and 4 columns | **Close**; 3-column grids **match** |
+| Light surfaces | "Don't ship a light-mode marketing page." Light mode omitted because marketing site has no light theme | One paragraph is #08090a on #f7f8f8; white backgrounds are also recorded | **Close** (mostly dark, with at least one light passage); broader theme claim **not verifiable** |
+| Mobile heading | 80px → ~36px in the breakpoint table; 80px → 40px under collapsing strategy | 390px: H1 24/31.92px | **Mismatch** |
+
+## Apple
+
+| Field | awesome-design-md | Our measurement | Result |
+|---|---|---|---|
+| Fonts | SF Pro Display and SF Pro Text | SF Pro Display and SF Pro Text | **Match** |
+| Hero | 56px, 600, 1.07, −0.28px | iPhone H2 56/60px, 600, −0.28px | **Match** |
+| Other headings and leads | 40px, 600, 1.10; 28px, 400, 1.14, +0.196px | 40/44px, 600, normal tracking; 28/32px, 400, +0.196px | **Match** |
+| Body | 17px, 400, 1.47, −0.374px | Body 17/25px, 400, −0.374px | **Match** |
+| 21px tagline | 21px, 600, 1.19, +0.231px | 21/25px, +0.231px, at weights 400 (most) and 700 | Size, line-height, tracking **match**; observed weights differ (**close**) |
+| Navigation type | 12px, 400, line-height 1.0, −0.12px | 13 nav items 12/12px, 400; 64 nav items 12/16.0005px | **Close** |
+| Main colors | #1d1d1f text; #ffffff and #f5f5f7; #000000; #fafafc | All recorded | **Match** |
+| Accents | #0066cc; #2997ff on dark; focus #0071e3 | Same colors recorded; focus outline #0071e3 | **Match** |
+| Text on dark | #ffffff | Dark-tile description #f5f5f7; white text also occurs elsewhere | **Close** |
+| Other dark tile colors | #272729, #2a2a2c, #252527 | Not recorded | **Not verifiable** |
+| Radii | Pills 9999px; 8px dark utility buttons; 11px white capsules | 980px (34), 999px (1), 8px (1), 11px (1), 50% | **Match** in appearance for pills; exact for 8px and 11px |
+| Dark button padding | 8px × 15px | Region banner "Continue": dark #1d1d1f, 8px radius, padding 8px 15px | **Match** |
+| Shadows | UI flat; one drop shadow on product imagery | No computed box shadows (0) | UI **match**; baked-in image shadows **not verifiable** |
+| Backdrop blur | `saturate(180%) blur(20px)`, described for sub-nav | Global navigation: `saturate(1.8) blur(20px)` | Value **match**; assigned component differs somewhat |
+| Global navigation appearance | Black bar, white text | Screenshot shows a light translucent bar with dark text | **Mismatch** for the captured homepage (may vary by context) |
+| Section spacing | 80px; at least 64px above each tile headline | Tile wrappers 53px top / 60px bottom, or 56px / 63px | **Mismatch** |
+| Layout and container | Full-bleed homepage tiles; occasional 2-column tiles; ~980px and ~1440px on other pages | Full-width 1440px hero; two 702px columns with 12px gap; footer 980px; global nav 1024px | **Match** for homepage layout; other page widths **not verifiable** |
+| Mobile heading | At ≤419px, hero drops to 28px | 390px: iPhone heading 32/36px | **Close** / differs by 4px |
+
+## Internal inconsistencies and quality problems
+
+- The Stripe file's name and opening description repeatedly call the brand **"Stripi"** (for example, `Stripi-Inspired-design-analysis`), although the tables also use "Stripe".
+- Apple's principles say every headline from 17px up has negative tracking and that tracking is never used at 12px or below. Its own tokens give several positive or zero values (28px +0.196px, 40px 0) and negative tracking at 12px (−0.12px), the latter agreeing with our measurement. It also says weight 700 is used for a tagline whose token is 600.
+- Stripe calls buttons "tight-radius pills". Linear's responsive table and collapsing strategy give different mobile heading sizes.
+- All three files recommend Inter as the open-source substitute, which would make distinct brands more alike.
+- None of the three files covers Hebrew or RTL layout.
+- Descriptive prose often turns an observation into an absolute rule ("always", "all buttons", "never", "non-negotiable").
+
+## What is worth adopting into Web Design Craft
+
+The current skill asks for a short design brief and design tokens before building. A concise per-project `DESIGN.md` would make that step reusable across bots. The files here are long (about 24–37 KB each); a project file should be shorter and contain only what the project needs.
+
+Worth adopting:
+
+1. **Named semantic tokens with roles.** Colors by function (canvas, text, muted text, accent, border), typography as a complete set (family, size, weight, line-height, tracking, OpenType features), and named radii and spacing.
+2. **Component recipes.** Each real component lists which tokens it uses and its states (default, hover, focus, disabled).
+3. **Separate layout and depth sections.** Grid, container, section rhythm, and how surfaces are separated.
+4. **Project-specific do's and don'ts.** Concrete guardrails that say what makes this project itself.
+5. **Responsive rules and known gaps.** Explicit mobile behavior, plus an honest list of what has not been designed or checked.
+
+Proposed template:
+
+```markdown
+# DESIGN.md — <project>
+
+## Sources
+- Date, author, pages or references, viewport sizes.
+- Mark each decision: measured / existing brand guideline / new decision.
+
+## Subject and direction
+- Audience, real content, priority of information, distinctive idea.
+- Language and direction: lang, dir, Hebrew fonts, mixed-direction text.
+
+## Tokens
+| Role | Value | Used for |
+|---|---|---|
+| color.canvas / color.text / color.accent | … | … |
+| type.display / type.heading / type.body / type.meta | family, size, weight, line-height, tracking | … |
+| spacing / radius / border / shadow | … | … |
+
+## Layout
+- Grid, container width, reading width, section rhythm, composition.
+
+## Components
+- Only the components this project uses, with their interaction and focus states.
+
+## Imagery and motion
+- …
+
+## Responsive behavior
+- What changes at each chosen breakpoint.
+
+## Do, don't, and open questions
+- …
+
+## Verification
+- Rendered screenshots and computed values checked at desktop and mobile; date.
+```
+
+## Risks
+
+- **Copying identity.** The README tells users to ask an agent to "build me a page that looks like this." The MIT license covers the repository material; the README itself says the maintainers do not claim ownership of any site's visual identity. Use these files as references for documenting decisions. Derive a project's look from its own subject, or follow the client's existing brand.
+- **Outdated or unsupported values.** Undated files mix precise measurements with descriptive generalizations. Do not assume a precise-looking number was measured. Record dates and sources, and recheck against the rendered page.
+- **False precision about roles.** Stripe shows that individually correct values can still be assigned to the wrong element.
+- **Homogenization.** Widely copied brand files and the same fallback font produce a new generic style.
+- **Missing localization.** Any adopted template needs the existing skill's Hebrew and RTL rules.
+
+The shared Web Design Craft skill was not changed during this check.
