@@ -19,3 +19,7 @@ An agent skill that teaches AI models and coding agents to design websites and p
 - **Codex / other agents:** point the agent at `web-design-craft/SKILL.md`, or paste `web-design-craft-full-knowledge.txt` into the conversation.
 
 Compiled December 2026.
+
+## License
+
+MIT. The research records factual, publicly observable design measurements (font names, sizes, colors, spacing) of the referenced websites; it does not copy their content, images, or code. Brand and site names belong to their respective owners and are mentioned for reference only.
