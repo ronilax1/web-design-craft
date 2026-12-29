@@ -1,5 +1,5 @@
 ---
-name: "Web Design Craft"
+name: web-design-craft
 description: "Use when designing, building, redesigning, or reviewing any website, landing page, or web page (including Hebrew and RTL pages) to achieve distinctive, human-crafted design without AI slop. Always ask the user what they want before choosing a design."
 ---
 # Web Design Craft
